@@ -1,0 +1,26 @@
+{
+  "name": "realtime-multisource-ingestion",
+  "edition": "ADVANCED",
+  "continuous": true,
+  "development": false,
+  "photon": true,
+  "serverless": true,
+  "channel": "CURRENT",
+  "catalog": "gjhinc",
+  "target": "ingestion",
+  "libraries": [
+    { "file": { "path": "/pipelines/01_bronze_autoloader.py" } },
+    { "file": { "path": "/pipelines/02_bronze_kafka.py" } },
+    { "file": { "path": "/pipelines/03_silver_quality.py" } },
+    { "file": { "path": "/pipelines/04_gold_serving.py" } }
+  ],
+  "configuration": {
+    "pipelines.trigger.interval": "30 seconds"
+  },
+  "notifications": [
+    {
+      "email_recipients": ["data-oncall@yourco.com"],
+      "alerts": ["on-update-failure", "on-flow-failure"]
+    }
+  ]
+}
